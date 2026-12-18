@@ -1,0 +1,13 @@
+data/
+node_modules/
+*.log
+*.tmp
+.env*
+.cache/
+artifacts/
+gemini-lens-*.json
+*.zip
+*.tgz
+*.key
+*.pem
+.gemini/

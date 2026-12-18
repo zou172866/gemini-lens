@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini Lens · 模型检测台</title>
+  <link rel="icon" href="/lens.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap head">
+    <a href="#check" class="brand"><img alt="" src="/lens.svg" width="36" height="36">Gemini Lens</a>
+    <nav aria-label="功能">
+      <a href="#check" data-page="check"><i data-icon="dashboard"></i>检测台</a>
+      <a href="#history" data-page="history"><i data-icon="history"></i>历史记录</a>
+      <a href="#alerts" data-page="alerts"><i data-icon="bell"></i>异常提醒<b id="badge" hidden></b></a>
+    </nav>
+    <div class="head-tools"><span class="local"><span class="light"></span>本地运行</span>
+      <button class="plain" id="help"><i data-icon="help"></i>使用指南</button></div>
+  </div></header>
+  <main class="wrap">
+    <p id="storage-notice" class="warn-box" role="alert" hidden></p>
+    <p id="load">正在加载离线检测引擎…</p>
+    <section id="check" hidden>
+      <div class="page-title"><h1>检测工作台</h1>
+        <div class="source-switch" aria-label="取样方式">
+          <button id="auto-tab" aria-pressed="true"><i data-icon="play"></i>自动检测</button>
+          <button id="manual-tab" aria-pressed="false"><i data-icon="paste"></i>手动粘贴</button>
+        </div>
+      </div>
+      <div class="card settings">
+        <div class="field"><label for="model">被测模型</label>
+          <div class="select"><i data-icon="spark" class="colored"></i><select id="model"></select><i data-icon="down"></i></div>
+        </div>
+        <div class="field"><label for="effort">思考档位</label>
+          <div class="select"><i data-icon="brain"></i><select id="effort">
+            <option value="low">Low · 低</option><option value="medium">Medium · 中</option><option value="high">High · 高</option>
+            <option value="xhigh">Extra · 极高</option><option value="default">未指定</option>
+          </select><i data-icon="down"></i></div>
+        </div>
+        <div class="field"><label for="mode">检测模式</label>
+          <div class="select"><i data-icon="layers"></i><select id="mode">
+            <option value="all">完整检测</option><option value="fp">仅模型指纹</option><option value="cap">仅能力评分</option>
+          </select><i data-icon="down"></i></div>
+        </div>
+        <label id="custom-wrap" hidden>自定义型号<input type="text" id="custom" placeholder="gemini-..." maxlength="85"></label>
+      </div>
+      <div class="work">
+        <section class="card auto-panel" id="auto-panel">
+          <div class="between auto-title">
+            <div class="actions"><span class="terminal"><i data-icon="terminal"></i></span><div>
+              <h2>Antigravity CLI</h2><div id="auto-label" aria-live="polite">等待开始</div></div>
+            </div>
+            <button class="link" id="sync-models"><i data-icon="refresh"></i>同步可用型号</button>
+          </div>
+          <div id="auto-steps"></div>
+          <div id="auto-error" class="warn-box" role="alert" hidden></div>
+          <div class="auto-foot">
+            <p id="auto-hint"></p>
+            <div class="actions">
+              <button class="outline" id="auto-report" hidden>查看报告</button>
+              <button class="primary" id="auto-start"><i data-icon="play"></i>一键检测</button>
+              <button class="outline" id="auto-cancel" hidden><i data-icon="stop"></i>停止检测</button>
+            </div>
+          </div>
+        </section>
+        <div class="card test-panel" id="manual-panel" hidden>
+          <div class="steps" id="steps"></div>
+          <div class="task">
+            <div class="between"><h2 id="prompt-title">测试提示词</h2>
+              <div class="actions"><button class="plain" id="expand" title="展开查看" aria-label="展开查看提示词"><i data-icon="expand"></i></button>
+                <button class="soft" id="copy"><i data-icon="copy"></i>复制提示词</button>
+              </div>
+            </div>
+            <p id="instruction"></p>
+            <div id="prompt" tabindex="0" dir="auto"></div>
+            <div class="between reply-line"><h2><label for="reply">模型回复</label></h2>
+              <div class="actions"><button class="plain small" id="clear" hidden>清空</button>
+                <button class="link" id="paste"><i data-icon="paste"></i>粘贴</button></div>
+            </div>
+            <div class="reply-box">
+              <textarea id="reply" spellcheck="false" autocomplete="off" aria-describedby="notice"></textarea>
+              <div class="meter" id="meter"></div>
+            </div>
+            <p class="error" id="notice" role="alert" hidden></p>
+            <div class="between step-footer">
+              <div class="actions">
+                <button id="back" class="outline"><i data-icon="back"></i>上一题</button>
+                <button id="reset" class="plain"><i data-icon="refresh"></i><span>重新开始</span></button>
+              </div>
+              <button id="next" class="primary">下一题<i data-icon="forward"></i></button>
+            </div>
+          </div>
+        </div>
+        <aside>
+          <section class="hero" id="summary" aria-label="本轮检测概览"></section>
+          <section class="card trend"><div class="between"><h2>历史趋势</h2><button id="goto-history" class="link small">全部记录<i data-icon="right"></i></button></div>
+            <div id="mini-trend"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <section id="history" hidden>
+      <div class="page-title"><h1>历史记录</h1><button class="outline" id="export"><i data-icon="download"></i>导出 JSON</button></div>
+      <div class="card history-chart">
+        <div class="between filters"><h2>同配置趋势</h2><div class="select"><select id="profiles" aria-label="选择模型和思考档位"></select><i data-icon="down"></i></div></div>
+        <div id="big-trend"></div>
+      </div>
+      <div class="card log" id="log"></div>
+    </section>
+    <section id="alerts" hidden>
+      <div class="page-title"><h1>异常提醒</h1><button class="outline" id="ack"><i data-icon="check"></i>全部标为已读</button></div>
+      <div id="inbox"></div>
+      <section class="card explain"><h2>触发条件</h2><div id="rules"></div></section>
+    </section>
+    <footer><i data-icon="shield"></i>检测在本机完成，历史记录不保存原始回复。</footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="between modal-top"><h2 id="modal-title"></h2><button id="close" class="plain" aria-label="关闭"><i data-icon="x"></i></button></div>
+    <div id="modal-body"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

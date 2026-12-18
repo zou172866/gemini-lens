@@ -1,0 +1,17 @@
+data/
+node_modules/
+*.log
+*.tmp
+.env*
+.cache/
+artifacts/
+gemini-lens-*.json
+*.zip
+*.tgz
+*.key
+*.pem
+.gemini/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
