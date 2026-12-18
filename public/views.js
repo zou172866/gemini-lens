@@ -48,7 +48,7 @@ export function help(state) {
     '<p>手动模式可离线评分。不要粘贴密钥、工程内容或私人对话。</p>'+
     '<h3>如何看报告</h3><p>Dubias 根据数字偏好对 '+state.count+' 个库内候选排名，包括 '+state.models.length+' 个 Gemini 型号。首选置信度是相对值，不能识别思考档位。CCFingerprint 依据答对比例计算百分制得分，合并答题的分数仅适合跟本面板同配置比较。</p>'+
     '<h3>提醒规则</h3>'+rules(state.policy)+
-    '<h3>本地数据</h3><p>未提交的回复只暂存在当前标签页，重启服务需重新取题。历史保存在项目的 data 目录，可在历史记录页导出摘要。只保留候选排名、题目对错、配置和时间等信息。</p>'+
+    '<h3>本地数据</h3><p>重启服务后请重新取题。历史记录只保存候选排名、题目对错、配置和时间等摘要。Windows 免安装版可右键托盘图标打开历史记录文件夹，源码版保存在项目内的 data 目录。两者都可从历史记录页导出摘要。</p>'+
     '<p class="small">'+esc(state.fpVersion)+'<br>'+esc(state.capVersion)+'</p></article>'+
     '<div class="modal-foot"><button class="outline" id="shutdown">停止本地服务</button></div>';
 }

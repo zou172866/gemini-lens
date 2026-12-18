@@ -11,4 +11,6 @@
 
 拷贝或重新分发时请一并保留上表中的许可证及版权声明。随附文件的 SHA-256 摘要列在 [vendor.lock](vendor.lock)。
 
-本项目由社区独立维护。Google、Gemini 和 Antigravity 等名称用于说明兼容性。Google 的软件、账号和订阅权益不随项目提供。Node.js、浏览器及系统字体也由使用者的环境提供。
+Windows 免安装版内置 [Node.js v24.22.2](https://nodejs.org/dist/v24.22.2/) 官方 Windows x64 运行时。Node.js 及其随附组件的[完整许可](https://github.com/nodejs/node/blob/v24.22.2/LICENSE)保存在运行目录的 `NODE-LICENSE`，也可右键托盘图标选择「查看开源许可」。源码版使用本机安装的 Node.js。
+
+本项目由社区独立维护。Google、Gemini 和 Antigravity 等名称用于说明兼容性。Google 的软件、账号和订阅权益不随项目提供。浏览器及系统字体由使用者的环境提供。

@@ -319,7 +319,7 @@ function wire() {
         try {
           await api('stop',{});
           sessionStorage.removeItem('lens-draft');
-          document.body.innerHTML='<p id="load">本地服务已停止。下次双击「启动检测面板.cmd」即可重新打开。</p>';
+          document.body.innerHTML='<p id="load">本地服务已停止。下次双击 Gemini-Lens.exe 即可重新打开。<br>源码版请使用「启动检测面板.cmd」或 npm start。</p>';
         } catch(e) { $('modal-body').textContent=e.message; }
       };
     };

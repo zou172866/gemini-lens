@@ -11,7 +11,7 @@ jobs:
           - os: ubuntu-latest
             node: '22.16.0'
           - os: windows-latest
-            node: '24'
+            node: '24.22.2'
           - os: macos-latest
             node: '24'
     runs-on: ${{ matrix.os }}
@@ -26,3 +26,7 @@ jobs:
           package-manager-cache: false
       - run: npm run check
       - run: npm test
+      - if: runner.os == 'Windows'
+        run: npm run build:windows
+      - if: runner.os == 'Windows'
+        run: npm run test:portable

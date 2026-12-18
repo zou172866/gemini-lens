@@ -1,6 +1,8 @@
 # Gemini Lens
 
-[简体中文](README.md) · [Download ZIP](https://github.com/zou172866/gemini-lens/archive/refs/heads/main.zip) · [MIT license](LICENSE)
+**[Download for Windows x64 (EXE)](https://github.com/zou172866/gemini-lens/releases/latest/download/Gemini-Lens.exe)** · [SHA-256 checksum](https://github.com/zou172866/gemini-lens/releases/latest/download/Gemini-Lens.exe.sha256) · [All releases](https://github.com/zou172866/gemini-lens/releases)
+
+[简体中文](README.md) · [Download source ZIP](https://github.com/zou172866/gemini-lens/archive/refs/heads/main.zip) · [MIT license](LICENSE)
 
 A local dashboard for comparing Gemini responses in Antigravity over time. It separates behavioral fingerprint rankings from scores on 12 verifiable tasks. The interface and capability prompts are in Chinese. This independent project is unaffiliated with Google.
 
@@ -8,7 +10,9 @@ A local dashboard for comparing Gemini responses in Antigravity over time. It se
 
 ## Quick start
 
-Install [Node.js 22.16 or newer](https://nodejs.org/en/download). The source archive includes the two scoring engines and the reference bank. There is no npm install step.
+**Windows 10/11 x64** users can [download Gemini-Lens.exe](https://github.com/zou172866/gemini-lens/releases/latest/download/Gemini-Lens.exe) and double-click it without installing Node.js. The first release is unsigned. Before opening it, compare the output of `Get-FileHash .\Gemini-Lens.exe -Algorithm SHA256` in PowerShell with the [published checksum](https://github.com/zou172866/gemini-lens/releases/latest/download/Gemini-Lens.exe.sha256). The executable expands its runtime under `%LOCALAPPDATA%\GeminiLens`, opens the dashboard in your browser and offers a system tray menu. Automatic checks require your own signed-in agy CLI. [Windows instructions and build steps (Chinese)](docs/windows.md)
+
+**From source**, install [Node.js 22.16 or newer](https://nodejs.org/en/download). The source archive includes the two scoring engines and the reference bank. There is no npm install step.
 
 Extract the archive to a writable folder. On Windows, double-click `启动检测面板.cmd`. Alternatively, run the following in a terminal.
 
@@ -37,6 +41,6 @@ For each sampling method, model, effort and question generator version, the firs
 
 ## Privacy and development
 
-The server binds only to `127.0.0.1`. Keep it local. Each user needs their own CLI login for automatic runs. Do not expose the service as an account-sharing proxy. History summaries are written to `data/`. Manual drafts use tab session storage. The CLI may retain its own conversation history.
+The server binds only to `127.0.0.1`. Keep it local. Each user needs their own CLI login for automatic runs. Do not expose the service as an account-sharing proxy. History summaries are written to `%LOCALAPPDATA%\GeminiLens\data` on the portable edition and `data/` when running from source. Manual drafts use tab session storage. The CLI may retain its own conversation history.
 
-Back up `data/` before upgrading. Share the repository URL instead of a copy of your working folder. Run `npm run check` and `npm test` without credentials. See [contribution notes](CONTRIBUTING.md), [security reporting](SECURITY.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+Back up your history folder before upgrading. Share the repository URL to keep your local files private. Run `npm run check` and `npm test` without credentials. See [contribution notes](CONTRIBUTING.md), [security reporting](SECURITY.md) and [third-party notices](THIRD_PARTY_NOTICES.md).

@@ -1,5 +1,6 @@
 {
   "name": "gemini-lens",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Antigravity 中 Gemini 的本地指纹与能力检测面板",
@@ -14,6 +15,8 @@
     "prestart": "node scripts/preflight.cjs",
     "start": "node server.mjs --open",
     "test:browser": "node scripts/browser-check.mjs",
+    "build:windows": "node scripts/build-windows.mjs",
+    "test:portable": "node scripts/portable-check.mjs",
     "test": "node --test test/*.test.mjs",
     "check": "node scripts/preflight.cjs && node --check server.mjs && node --check lib/automatic.mjs && node --check lib/agy.mjs && node --check public/app.js && node --check public/auto.js && node --check public/icons.js && node --check public/views.js && node scripts/verify-vendor.mjs"
   }
