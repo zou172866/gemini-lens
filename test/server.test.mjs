@@ -130,10 +130,15 @@ test('一键串行 4 次，只发送引擎题目，CLI 历史与手动基线隔�
   assert.equal(asked.length,4);
   assert.ok(asked.slice(0,3).every(p=>p.includes('355') && !p.includes('无关提示词')));
   assert.match(asked[3],/Q12/);
-  const {history}=await (await call('state')).json();
+  const {history,policy}=await (await call('state')).json();
   assert.equal(history.length,4);
   assert.equal(history[3].source,'agy');
-  assert.equal(history[3].alerts.length,0);
+  // Random prompt lengths can yield a high-confidence identity mismatch for
+  // synthetic replies, independent of whether the capability baseline is isolated.
+  const {candidates,warnings}=history[3].fingerprint;
+  const identity=candidates[0].model!==profile.model &&
+    candidates[0].confidence>=policy.minConfidence && !warnings.length;
+  assert.deepEqual(history[3].alerts.map(a=>a.kind),identity?['identity']:[]);
   assert.equal(history[3].baseline,null);
   assert.equal(history[3].fingerprint.candidates.length,5);
   assert.equal(history[3].capability.score,0);
